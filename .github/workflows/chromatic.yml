@@ -1,0 +1,85 @@
+name: Chromatic
+
+# Publishes the built storybook to Chromatic so a pull request can be viewed
+# before merge, and posts the link on the pull request. Pushes to main publish
+# too: those builds are the baselines Chromatic compares pull requests against.
+#
+# Not a required check. Visual changes are reviewed in Chromatic, so they do not
+# fail this job (`exitZeroOnChanges`); a build or publish error still does.
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+# A new push to a pull request supersedes the build of the previous one. Builds on
+# main are never cancelled, so every main commit gets its baseline.
+concurrency:
+  group: chromatic-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  chromatic:
+    # Pull requests from forks get no secrets, so CHROMATIC_PROJECT_TOKEN would be
+    # empty and the publish would fail. Skip them instead.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      # Checkout.
+      contents: read
+      # Posts and updates the comment with the storybook link.
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Chromatic walks the git history to find the baseline build.
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: 'pnpm'
+      - run: pnpm install
+      # The storybook imports the addon from `dist`, so build it first.
+      - run: pnpm build
+      - run: pnpm sb:build
+      - name: Publish to Chromatic
+        id: chromatic
+        uses: chromaui/action@v18
+        with:
+          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          workingDir: packages/storybook-dark-mode
+          storybookBuildDir: storybook-static
+          exitZeroOnChanges: true
+      - name: Comment storybook link
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v9
+        env:
+          STORYBOOK_URL: ${{ steps.chromatic.outputs.storybookUrl }}
+          BUILD_URL: ${{ steps.chromatic.outputs.buildUrl }}
+        with:
+          script: |
+            const marker = '<!-- chromatic-storybook -->'
+            const body = [
+              marker,
+              '### Chromatic',
+              '',
+              `- Storybook: ${process.env.STORYBOOK_URL}`,
+              `- Build: ${process.env.BUILD_URL}`,
+              '',
+              `Built from ${context.payload.pull_request.head.sha}.`,
+            ].join('\n')
+            const { owner, repo } = context.repo
+            const issue_number = context.issue.number
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number })
+            const existing = comments.find((c) => c.user.type === 'Bot' && c.body.startsWith(marker))
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body })
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body })
+            }
