@@ -56,6 +56,9 @@ jobs:
           workingDir: packages/storybook-dark-mode
           storybookBuildDir: storybook-static
           exitZeroOnChanges: true
+          # Builds on main become the new baseline without manual acceptance, since
+          # anything on main has already been reviewed in its pull request.
+          autoAcceptChanges: main
       - name: Comment storybook link
         if: github.event_name == 'pull_request'
         uses: actions/github-script@v9
