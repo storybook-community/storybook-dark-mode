@@ -1,5 +1,26 @@
 # Changelog
 
+## 8.0.0
+
+### Major Changes
+
+- [#79](https://github.com/storybook-community/storybook-dark-mode/pull/79) [`cee7e01`](https://github.com/storybook-community/storybook-dark-mode/commit/cee7e01260be8c3d3077237a72d762c056cb2a3b) Thanks [@unional](https://github.com/unional)! - Support Storybook 11.
+
+  The `storybook` and `@storybook/addon-docs` peer dependencies are now `^11.0.0-0`, which also accepts the 11.0 prereleases. Storybook 10 is no longer supported. Stay on 7.x for Storybook 10.
+
+  The toolbar toggle now passes `ariaLabel` and `tooltip` to Storybook's `Button`, which Storybook 11 requires; the label and the hover text are unchanged.
+
+### Patch Changes
+
+- [#77](https://github.com/storybook-community/storybook-dark-mode/pull/77) [`ca2e00e`](https://github.com/storybook-community/storybook-dark-mode/commit/ca2e00e3187de2df3409639497295ee0a86c275d) Thanks [@unional](https://github.com/unional)! - Include `CHANGELOG.md` in the published package.
+
+- [#82](https://github.com/storybook-community/storybook-dark-mode/pull/82) [`1055750`](https://github.com/storybook-community/storybook-dark-mode/commit/10557509f1681ca5d1072076f3fb3b6e527dfeb4) Thanks [@unional](https://github.com/unional)! - Fix the toggle notifying observers twice per click.
+  When no story set the `darkMode` parameter, each toggle emitted the `DARK_MODE` event twice and wrote the light/dark class on the class target twice,
+  so `useDarkMode`, channel listeners, and `MutationObserver`s on the class all fired a second time.
+
+- [#83](https://github.com/storybook-community/storybook-dark-mode/pull/83) [`5d839c8`](https://github.com/storybook-community/storybook-dark-mode/commit/5d839c89a15a03158b48b1f73eda705c4b9f0451) Thanks [@unional](https://github.com/unional)! - Fix `useDarkMode()` re-rendering the story on every dark mode event, even when the mode is unchanged.
+  Used in a decorator, this could re-render the story forever.
+
 ## 7.1.4
 
 ### Patch Changes
