@@ -43,7 +43,10 @@ export const InDecorator: StoryObj = {
  * so a re-render on every event loops forever when the hook is used in a decorator.
  */
 export const InDecoratorDoesNotRerenderOnSameMode: StoryObj = {
+	// Runs in vitest only: portable stories run the hook's effects before `play`,
+	// but a running Storybook (and Chromatic) runs them after `play`, when nothing is subscribed yet.
 	tags: ['!dev', '!autodocs'],
+	parameters: { chromatic: { disableSnapshot: true } },
 	decorators: InDecorator.decorators,
 	render: InDecorator.render,
 	async play() {
