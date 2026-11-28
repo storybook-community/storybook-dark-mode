@@ -10,6 +10,13 @@ import { getPreviewTarget } from '../preview/_utils'
 import { DARK_MODE_EVENT_NAME, UPDATE_DARK_MODE_EVENT_NAME } from '../static/constants'
 import type { Mode } from '../static/types'
 
+/**
+ * The value `useParameter` returns when no story sets `darkMode`.
+ * It must be the same object on every render: the effect that re-renders the theme depends on it,
+ * and a new object each render would emit `DARK_MODE` and re-apply the class a second time after each toggle.
+ */
+const NO_DARK_MODE_PARAMS: Partial<DarkModeStore> = {}
+
 interface DarkModeProps {
 	/** The storybook API */
 	api: API
@@ -18,7 +25,7 @@ interface DarkModeProps {
 /** A toolbar icon to toggle between dark and light themes in storybook */
 export function DarkModeToggle({ api }: DarkModeProps) {
 	const [isDark, setDark] = useState(prefersDark.matches)
-	const darkModeParams = useParameter<Partial<DarkModeStore>>('darkMode', {})
+	const darkModeParams = useParameter<Partial<DarkModeStore>>('darkMode', NO_DARK_MODE_PARAMS)
 	const { current: defaultMode, stylePreview, ...params } = darkModeParams
 	const docs = useParameter<{ theme?: { base: 'dark' | 'light' } }>('docs')
 	const channel = addons.getChannel()
