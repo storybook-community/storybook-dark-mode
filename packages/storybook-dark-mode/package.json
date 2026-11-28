@@ -1,124 +1,125 @@
 {
-	"name": "@storybook-community/storybook-dark-mode",
-	"version": "7.1.4",
-	"description": "Toggle between light and dark mode in Storybook",
-	"keywords": [
-		"appearance",
-		"dark-mode",
-		"dark",
-		"storybook-addon",
-		"theme"
-	],
-	"repository": {
-		"type": "git",
-		"url": "https://github.com/storybook-community/storybook-dark-mode"
-	},
-	"license": "MIT",
-	"author": {
-		"name": "Andrew Lisowski",
-		"email": "lisowski54@gmail.com"
-	},
-	"type": "module",
-	"imports": {
-		"#storybook-community/storybook-dark-mode": "./src/index.ts",
-		"#storybook-community/storybook-dark-mode/docs": "./src/docs.ts"
-	},
-	"exports": {
-		".": {
-			"types": "./dist/index.d.ts",
-			"default": "./dist/index.js"
-		},
-		"./preview": {
-			"types": "./dist/preview.d.ts",
-			"default": "./dist/preview.js"
-		},
-		"./manager": {
-			"types": "./dist/manager.d.ts",
-			"default": "./dist/manager.js"
-		},
-		"./docs": {
-			"types": "./dist/docs.d.ts",
-			"default": "./dist/docs.js"
-		},
-		"./package.json": "./package.json"
-	},
-	"files": [
-		"dist",
-		"readme.md",
-		"*.js",
-		"CHANGELOG.md"
-	],
-	"scripts": {
-		"build": "tsdown",
-		"build:watch": "pnpm build --watch",
-		"clean": "rimraf dist coverage cjs esm storybook-static debug-storybook.log",
-		"cov": "vitest run --coverage",
-		"nuke": "pnpm clean && rimraf node_modules",
-		"sb": "storybook dev",
-		"sb:build": "cross-env NODE_ENV=production storybook build",
-		"storybook": "storybook dev -p 6006",
-		"t": "vitest run",
-		"test": "vitest run",
-		"typecheck": "tsc",
-		"v": "run-s check build typecheck cov",
-		"w": "vitest"
-	},
-	"dependencies": {
-		"@storybook/icons": "^2.0.1",
-		"dequal": "^2.0.3"
-	},
-	"devDependencies": {
-		"@repobuddy/storybook": "^2.34.1",
-		"@repobuddy/vitest": "^2.4.1",
-		"@storybook/addon-docs": "^11.0.0-rc.1",
-		"@storybook/addon-vitest": "^11.0.0-rc.1",
-		"@storybook/react-vite": "^11.0.0-rc.1",
-		"@tailwindcss/vite": "^4.3.4",
-		"@vitest/browser": "^4.1.12",
-		"@vitest/browser-playwright": "^4.1.12",
-		"@vitest/coverage-v8": "4.1.12",
-		"cross-env": "^10.1.0",
-		"dedent": "^1.7.2",
-		"npm-run-all2": "^8.0.4",
-		"react": "^19.3.1",
-		"react-dom": "^19.3.1",
-		"rimraf": "^6.1.4",
-		"storybook": "^11.0.0-rc.1",
-		"storybook-addon-tag-badges": "^4.0.1",
-		"tailwindcss": "^4.3.4",
-		"tsdown": "^0.16.8",
-		"typescript": "^5.9.3",
-		"vite": "^7.3.7",
-		"vitest": "^4.1.12"
-	},
-	"engines": {
-		"node": ">=20.19.0"
-	},
-	"peerDependencies": {
-		"@storybook/addon-docs": "^11.0.0-0",
-		"storybook": "^11.0.0-0"
-	},
-	"peerDependenciesMeta": {
-		"@storybook/addon-docs": {
-			"optional": true
-		}
-	},
-	"bundler": {
-		"managerEntries": [
-			"src/manager.tsx"
-		],
-		"previewEntries": [
-			"src/docs.ts",
-			"src/preview.ts",
-			"src/index.ts"
-		],
-		"nodeEntries": []
-	},
-	"storybook": {
-		"displayName": "Dark mode (community version)",
-		"supportedFrameworks": [
-			"supported-frameworks"
-		],
-		"icon": "https://avatars.githubusercontent.com/u/216219414?s=200&v=4"
-	}
+  "name": "@storybook-community/storybook-dark-mode",
+  "version": "7.1.4",
+  "description": "Toggle between light and dark mode in Storybook",
+  "keywords": [
+    "appearance",
+    "dark-mode",
+    "dark",
+    "storybook-addon",
+    "theme"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/storybook-community/storybook-dark-mode"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Andrew Lisowski",
+    "email": "lisowski54@gmail.com"
+  },
+  "type": "module",
+  "imports": {
+    "#storybook-community/storybook-dark-mode": "./src/index.ts",
+    "#storybook-community/storybook-dark-mode/docs": "./src/docs.ts"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./preview": {
+      "types": "./dist/preview.d.ts",
+      "default": "./dist/preview.js"
+    },
+    "./manager": {
+      "types": "./dist/manager.d.ts",
+      "default": "./dist/manager.js"
+    },
+    "./docs": {
+      "types": "./dist/docs.d.ts",
+      "default": "./dist/docs.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "readme.md",
+    "*.js",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "build-storybook": "storybook build",
+    "build:watch": "pnpm build --watch",
+    "clean": "rimraf dist coverage cjs esm storybook-static debug-storybook.log",
+    "cov": "vitest run --coverage",
+    "nuke": "pnpm clean && rimraf node_modules",
+    "sb": "storybook dev",
+    "sb:build": "cross-env NODE_ENV=production storybook build",
+    "storybook": "storybook dev -p 6006",
+    "t": "vitest run",
+    "test": "vitest run",
+    "typecheck": "tsc",
+    "v": "run-s check build typecheck cov",
+    "w": "vitest"
+  },
+  "dependencies": {
+    "@storybook/icons": "^2.0.1",
+    "dequal": "^2.0.3"
+  },
+  "devDependencies": {
+    "@repobuddy/storybook": "^2.34.1",
+    "@repobuddy/vitest": "^2.4.1",
+    "@storybook/addon-docs": "^11.0.0-rc.1",
+    "@storybook/addon-vitest": "^11.0.0-rc.1",
+    "@storybook/react-vite": "^11.0.0-rc.1",
+    "@tailwindcss/vite": "^4.3.4",
+    "@vitest/browser": "^4.1.12",
+    "@vitest/browser-playwright": "^4.1.12",
+    "@vitest/coverage-v8": "4.1.12",
+    "cross-env": "^10.1.0",
+    "dedent": "^1.7.2",
+    "npm-run-all2": "^8.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rimraf": "^6.1.4",
+    "storybook": "^11.0.0-rc.1",
+    "storybook-addon-tag-badges": "^4.0.1",
+    "tailwindcss": "^4.3.4",
+    "tsdown": "^0.16.8",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.7",
+    "vitest": "^4.1.12"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "peerDependencies": {
+    "@storybook/addon-docs": "^11.0.0-0",
+    "storybook": "^11.0.0-0"
+  },
+  "peerDependenciesMeta": {
+    "@storybook/addon-docs": {
+      "optional": true
+    }
+  },
+  "bundler": {
+    "managerEntries": [
+      "src/manager.tsx"
+    ],
+    "previewEntries": [
+      "src/docs.ts",
+      "src/preview.ts",
+      "src/index.ts"
+    ],
+    "nodeEntries": []
+  },
+  "storybook": {
+    "displayName": "Dark mode (community version)",
+    "supportedFrameworks": [
+      "supported-frameworks"
+    ],
+    "icon": "https://avatars.githubusercontent.com/u/216219414?s=200&v=4"
+  }
 }
