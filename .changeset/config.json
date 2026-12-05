@@ -10,6 +10,7 @@
 	],
 	"commit": false,
 	"fixed": [],
+	"format": false,
 	"ignore": [],
 	"linked": [],
 	"updateInternalDependencies": "patch"
